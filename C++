@@ -1,0 +1,59 @@
+//codigo del lector de arduino
+float vReal, vBat;
+float energia = 0.0;
+float analogico,anBat;
+
+void setup() {
+  Serial.begin(9600);
+  }
+
+void loop() { 
+  float V = voltajeBateria();
+  float A = corrienteBateria();
+  float P = calcularPotencia(V,A);
+  energia += (P/3600.0);
+  Serial.println("Voltaje");
+  Serial.print(V);
+  Serial.println(": V");
+  Serial.println("--------------------------");
+  
+  Serial.println("Corriente");
+  Serial.print(A,8 );
+  Serial.println(": A");
+  Serial.println("--------------------------");
+  
+  Serial.println("potencia");
+  Serial.print(P,5);
+  Serial.println(": W");
+  Serial.println("--------------------------");
+  
+  Serial.println("Energia");
+  Serial.print(energia,8);
+  Serial.println(": Wh");
+  Serial.println("--------------------------");
+  
+  delay(1000);
+}
+
+float voltajeBateria(){
+  analogReference(DEFAULT);
+  analogRead(A1);
+  anBat = analogRead(A1);
+  vBat = (anBat * (5.0 / 1023.0));
+  return vBat;
+}
+
+float corrienteBateria(){
+  float vShuntBat;
+  float corrienteBat = 0.0;
+
+	analogReference(INTERNAL);
+
+	vShuntBat = (analogRead(A2)*1.1) / 1023.0;
+	corrienteBat = (vShuntBat/0.1);
+	return corrienteBat;
+}
+
+float calcularPotencia(float V, float I){
+  return (V * I);
+}
